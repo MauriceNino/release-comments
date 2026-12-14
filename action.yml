@@ -1,0 +1,32 @@
+name: Release comments
+description: Comment on the issues and pull requests that went into a release
+author: MauriceNino
+
+inputs:
+  tag:
+    description: The SemVer tag (vMAJOR.MINOR.PATCH, optionally with a -prerelease suffix) that was released
+    default: ${{ github.ref_name }}
+  token:
+    description: Token to read and comment on issues and pull requests (needs `issues: write` and `pull-requests: write`)
+    default: ${{ github.token }}
+  message:
+    description: The comment, where {tag} is replaced by the tag and {url} by the link to the GitHub release
+    default: ":tada: This has been released in [{tag}]({url})."
+  skip-bots:
+    description: Don't comment on issues and pull requests opened by a bot (e.g. Renovate)
+    default: "true"
+  dry-run:
+    description: Only print what would be commented on
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        TAG: ${{ inputs.tag }}
+        MESSAGE: ${{ inputs.message }}
+        SKIP_BOTS: ${{ inputs.skip-bots }}
+        DRY_RUN: ${{ inputs.dry-run }}
+      run: python3 "$GITHUB_ACTION_PATH/release_comments.py" "$TAG"
