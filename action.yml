@@ -7,7 +7,7 @@ inputs:
     description: The SemVer tag (vMAJOR.MINOR.PATCH, optionally with a -prerelease suffix) that was released
     default: ${{ github.ref_name }}
   token:
-    description: Token to read and comment on issues and pull requests (needs `issues: write` and `pull-requests: write`)
+    description: "Token to read and comment on issues and pull requests (needs `issues: write` and `pull-requests: write`)"
     default: ${{ github.token }}
   message:
     description: The comment, where {tag} is replaced by the tag and {url} by the link to the GitHub release
